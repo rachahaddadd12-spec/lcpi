@@ -1,0 +1,48 @@
+product,family,pack_qty,pack_unit,store,price_usd,date,barcode
+Brand A Rice,Rice,1000,g,Happy – Dekwaneh,2.40,2026-11-23,2000000000015
+Brand B Milk,Milk,1,L,Happy – Dekwaneh,1.50,2026-11-23,2000000000022
+Brand C Lentils,Lentils,1,kg,Happy – Dekwaneh,2.10,2026-11-23,2000000000039
+Brand D Labneh,Labneh,500,g,Happy – Dekwaneh,4.20,2026-11-23,2000000000046
+Brand E Sunflower Oil,Oil,1.5,L,Happy – Dekwaneh,3.60,2026-11-23,2000000000053
+Brand F Sugar,Sugar,1,kg,Happy – Dekwaneh,1.10,2026-11-23,2000000000060
+Brand G Pasta,Pasta,500,g,Happy – Dekwaneh,0.95,2026-11-23,2000000000077
+Brand H Eggs,Eggs,12,pc,Happy – Dekwaneh,2.80,2026-11-23,2000000000084
+Brand A Rice,Rice,1000,g,COOP – Tallet El Khayaat,2.52,2026-11-23,2000000000015
+Brand B Milk,Milk,1,L,COOP – Tallet El Khayaat,1.61,2026-11-23,2000000000022
+Brand C Lentils,Lentils,1,kg,COOP – Tallet El Khayaat,2.14,2026-11-23,2000000000039
+Brand D Labneh,Labneh,500,g,COOP – Tallet El Khayaat,4.45,2026-11-23,2000000000046
+Brand E Sunflower Oil,Oil,1.5,L,COOP – Tallet El Khayaat,3.78,2026-11-23,2000000000053
+Brand F Sugar,Sugar,1,kg,COOP – Tallet El Khayaat,1.18,2026-11-23,2000000000060
+Brand G Pasta,Pasta,500,g,COOP – Tallet El Khayaat,0.97,2026-11-23,2000000000077
+Brand H Eggs,Eggs,12,pc,COOP – Tallet El Khayaat,2.97,2026-11-23,2000000000084
+Brand A Rice,Rice,1000,g,COOP – Khelwet Falougha,2.45,2026-11-23,2000000000015
+Brand B Milk,Milk,1,L,COOP – Khelwet Falougha,1.48,2026-11-23,2000000000022
+Brand C Lentils,Lentils,1,kg,COOP – Khelwet Falougha,2.14,2026-11-23,2000000000039
+Brand D Labneh,Labneh,500,g,COOP – Khelwet Falougha,4.16,2026-11-23,2000000000046
+Brand E Sunflower Oil,Oil,1.5,L,COOP – Khelwet Falougha,3.67,2026-11-23,2000000000053
+Brand F Sugar,Sugar,1,kg,COOP – Khelwet Falougha,1.09,2026-11-23,2000000000060
+Brand G Pasta,Pasta,500,g,COOP – Khelwet Falougha,0.97,2026-11-23,2000000000077
+Brand H Eggs,Eggs,12,pc,COOP – Khelwet Falougha,2.77,2026-11-23,2000000000084
+Brand A Rice,Rice,1000,g,Happy – Dekwaneh,2.47,2026-11-30,2000000000015
+Brand B Milk,Milk,1,L,Happy – Dekwaneh,1.50,2026-11-30,2000000000022
+Brand C Lentils,Lentils,1,kg,Happy – Dekwaneh,2.06,2026-11-30,2000000000039
+Brand D Labneh,Labneh,500,g,Happy – Dekwaneh,4.41,2026-11-30,2000000000046
+Brand E Sunflower Oil,Oil,1.5,L,Happy – Dekwaneh,3.60,2026-11-30,2000000000053
+Brand F Sugar,Sugar,1,kg,Happy – Dekwaneh,1.12,2026-11-30,2000000000060
+Brand G Pasta,Pasta,500,g,Happy – Dekwaneh,0.95,2026-11-30,2000000000077
+Brand H Eggs,Eggs,12,pc,Happy – Dekwaneh,2.77,2026-11-30,2000000000084
+Brand A Rice,Rice,1000,g,COOP – Tallet El Khayaat,2.52,2026-11-30,2000000000015
+Brand B Milk,Milk,1,L,COOP – Tallet El Khayaat,1.57,2026-11-30,2000000000022
+Brand C Lentils,Lentils,1,kg,COOP – Tallet El Khayaat,2.25,2026-11-30,2000000000039
+Brand D Labneh,Labneh,500,g,COOP – Tallet El Khayaat,4.45,2026-11-30,2000000000046
+Brand E Sunflower Oil,Oil,1.5,L,COOP – Tallet El Khayaat,3.86,2026-11-30,2000000000053
+Brand F Sugar,Sugar,1,kg,COOP – Tallet El Khayaat,1.18,2026-11-30,2000000000060
+Brand G Pasta,Pasta,500,g,COOP – Tallet El Khayaat,0.96,2026-11-30,2000000000077
+Brand H Eggs,Eggs,12,pc,COOP – Tallet El Khayaat,3.06,2026-11-30,2000000000084
+Brand A Rice,Rice,1000,g,COOP – Khelwet Falougha,2.40,2026-11-30,2000000000015
+Brand B Milk,Milk,1,L,COOP – Khelwet Falougha,1.56,2026-11-30,2000000000022
+Brand C Lentils,Lentils,1,kg,COOP – Khelwet Falougha,2.14,2026-11-30,2000000000039
+Brand E Sunflower Oil,Oil,1.5,L,COOP – Khelwet Falougha,3.67,2026-11-30,2000000000053
+Brand F Sugar,Sugar,1,kg,COOP – Khelwet Falougha,1.08,2026-11-30,2000000000060
+Brand G Pasta,Pasta,500,g,COOP – Khelwet Falougha,1.00,2026-11-30,2000000000077
+Brand H Eggs,Eggs,12,pc,COOP – Khelwet Falougha,2.77,2026-11-30,2000000000084
