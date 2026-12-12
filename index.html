@@ -150,5 +150,8 @@ function load(f){if(!f)return;const r=new FileReader();r.onload=()=>{const [h,..
 function resetData(){DATA=SAMPLE;imported=false;basket={};queue=[];try{localStorage.removeItem('lcpi_data')}catch(e){}store.set('basket',basket);store.set('queue',queue);render()}
 addEventListener('online',render);addEventListener('offline',render);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+function fromHash(){if(location.hash==='#receipt')S={tab:'contribute',view:null}}
+addEventListener('hashchange',()=>{fromHash();render()});
+fromHash();
 render();
 </script></body></html>
