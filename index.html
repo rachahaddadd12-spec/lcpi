@@ -66,6 +66,7 @@ main{flex:1}
 .quick a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 10px;text-align:center;text-decoration:none;color:var(--navy);font-weight:700;font-size:18px;line-height:1.25}
 .how{padding:14px 18px;margin-bottom:14px;border-left:5px solid var(--blue)}
 .how .btn{margin-top:12px;padding:0 12px;font-size:16.5px}
+.src{padding:0 18px;margin-bottom:14px}.src summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--blue)}.src p{margin:0 0 12px;font-size:16px}
 .quick a:hover{box-shadow:0 10px 30px rgba(20,70,140,.17)}
 .quick i{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--sky);color:var(--blue);font-size:28px}
 .head{display:flex;justify-content:space-between;align-items:center;margin:38px 0 14px;gap:12px}
@@ -385,7 +386,7 @@ const screens = {
      <div class="find"><div class="box card">${ic('search')}<input type="search" id="q" value="${esc(filter.q)}" placeholder="Search for a product..." aria-label="Search for a product" autocomplete="off" enterkeyhint="search"></div>
      <select id="cat" aria-label="Category"><option value="">All categories</option>${uniq(DATA.map(d => d.family)).sort().map(f => `<option${f === filter.cat ? ' selected' : ''}>${esc(f)}</option>`).join('')}</select></div></div></section>
      <div class="wrap"><div class="bar"><span id="count" role="status"></span><label>Sort by:<select id="sort"><option value="low">Lowest price</option><option value="store"${filter.sort === 'store' ? ' selected' : ''}>Store name</option></select></label></div>
-     <div class="card how" id="how"><b>Buying several products?</b> Add them to your basket to see each outlet’s total.${products().length > 12 ? ' Tap “+ Basket” next to each product.' : '<a class="btn full" href="#basket">Compare several products</a>'}</div><div id="res"></div>${switcher()}<a class="btn full stick" id="go" href="#basket" hidden></a>
+     <div class="card how" id="how"><b>Buying several products?</b> Add them to your basket to see each outlet’s total.${products().length > 12 ? ' Tap “+ Basket” next to each product.' : '<a class="btn full" href="#basket">Compare several products</a>'}</div><details class="card src"><summary>Where do these prices come from?</summary><p>${imported ? 'These prices come from the file you loaded.' : isReal() ? 'Happy – Dekwaneh, Happy – Tallet El Khayaat and COOP – Khelwet Falougha: student collectors, reviewed by AUST LCPI. COOP – Beirut: the chain’s online shop.' : 'These sample prices are invented for testing.'}</p><p><b>What if a price is old or missing?</b> Each price from the last 7 days can be compared. An older price is shown with its date but is never marked lowest. If an outlet has no price, the app says so and does not guess.</p><p><b>Are they updated every day?</b> No. This prototype is not linked to a live price source. The team loads a new price file by hand.</p></details><div id="res"></div>${switcher()}<a class="btn full stick" id="go" href="#basket" hidden></a>
      <a class="save" href="#basket">${ic('trend')}<div><b>Save more with LCPI!</b><span id="bk"></span></div><svg class="leaf" viewBox="0 0 60 50" aria-hidden="true"><path d="M30 50c0-14-2-20-8-26" stroke="#3f8b22" stroke-width="3" fill="none"/><path d="M28 32C10 34 2 24 2 10c16 0 26 8 26 22z" fill="#6dbf2e"/><path d="M30 38c-2-22 10-34 28-36 0 22-10 34-28 36z" fill="#4a9a26"/></svg></a></div>`;
   },
 
@@ -432,12 +433,13 @@ const screens = {
   },
 
   visit(si, pi) {
-    const s = places()[si], p = products()[pi], n = products().length;
-    if (!s) return `<div class="wrap narrow sheet">${back('more', 'More')}<h1 tabindex="-1">Record a price</h1><p class="lead">First choose the outlet, then the product.</p><div class="list">${outlets().map(placeRow).join('')}</div>
+    const s = places()[si], p = products()[pi], n = products().length, saved = s ? done(s) : outlets().reduce((a, x) => a + done(x), 0);
+    const seen = saved ? `<a class="card item" href="#records" style="margin:14px 0"><span class="lead-ic">${ic('list')}</span><div><b>See my records</b><div class="muted">${saved === 1 ? '1 item is' : saved + ' items are'} saved on this phone</div></div>${ic('right')}</a>` : '';
+    if (!s) return `<div class="wrap narrow sheet">${back('more', 'More')}<h1 tabindex="-1">Record a price</h1><p class="lead">First choose the outlet, then the product.</p>${seen}<div class="list">${outlets().map(placeRow).join('')}</div>
       ${switcher()}<h2 class="sub">More supermarkets</h2><p class="muted">No prices yet for these stores. The branch list comes from online directories and is not verified.</p>
       <div class="box card" style="margin-top:14px">${ic('search')}<input type="search" id="find-store" placeholder="Search store or area..." aria-label="Search store or area" autocomplete="off"></div>
       <div class="stack" id="chains">${chainList('')}</div><div class="list">${syncCard()}</div></div>`;
-    if (!p) return `<div class="wrap narrow sheet">${back('visit', 'All outlets')}<h1 tabindex="-1" style="font-size:31px">${esc(s)}</h1><progress max="${n}" value="${done(s)}" aria-label="Items checked"></progress><p class="muted">${done(s)} of ${n} items checked</p>
+    if (!p) return `<div class="wrap narrow sheet">${back('visit', 'All outlets')}<h1 tabindex="-1" style="font-size:31px">${esc(s)}</h1><progress max="${n}" value="${done(s)}" aria-label="Items checked"></progress><p class="muted">${done(s)} of ${n} items checked</p>${seen}
       <form class="scan" id="scan" data-s="${si}"${DATA.some(d => d.barcode) ? '' : ' hidden'}><input id="code" inputmode="numeric" placeholder="Type barcode number" aria-label="Barcode number" autocomplete="off"><button class="ghost" style="white-space:nowrap">Find</button></form><p id="msg" class="err" role="alert" style="margin-top:8px"></p>
       <div class="list">${products().map((x, i) => { const e = entry(x, s); return `<a class="card item" href="#visit/${si}/${i}">${art(x)}<div><b>${esc(x)}</b><div class="muted">${esc(pack(info(x)))}${e && !e.missing ? ' · ' + money(e.price) : ''}${e && e.doubt ? ' · check tag' : ''}</div></div>${status(e)}</a>`; }).join('')}${syncCard()}</div></div>`;
     const e = entry(p, s) || {}, last = isReal() ? lastAt(p, s) : priceAt(p, s);
