@@ -1,1 +1,23 @@
-{"name":"LCPI - Your Price Standard","short_name":"LCPI","start_url":"./index.html","display":"standalone","background_color":"#f4f8fc","theme_color":"#0142a3","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+{
+ "name": "LCPI - Your Price Standard",
+ "short_name": "LCPI",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f3f8fe",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
