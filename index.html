@@ -64,6 +64,8 @@ main{flex:1}
 .scene{width:116%;margin:10px 0 -22px -4%}
 .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:-44px;position:relative}
 .quick a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 10px;text-align:center;text-decoration:none;color:var(--navy);font-weight:700;font-size:18px;line-height:1.25}
+.how{padding:14px 18px;margin-bottom:14px;border-left:5px solid var(--blue)}
+.how .btn{margin-top:12px;padding:0 12px;font-size:16.5px}
 .quick a:hover{box-shadow:0 10px 30px rgba(20,70,140,.17)}
 .quick i{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--sky);color:var(--blue);font-size:28px}
 .head{display:flex;justify-content:space-between;align-items:center;margin:38px 0 14px;gap:12px}
@@ -167,12 +169,12 @@ progress::-webkit-progress-bar{background:#d9e7f6}progress::-webkit-progress-val
  .logo img{width:50px;height:50px}.logo b{font-size:27px}.logo small{font-size:12.5px;margin-top:3px}
  .banner{font-size:13px}
  .lead{font-size:18px}
- .hero .wrap{display:block;padding-top:24px;padding-bottom:36px;min-height:0}
+ .hero .wrap{display:block;padding-top:18px;padding-bottom:40px;min-height:0}
  .hero h1{font-size:clamp(25px,8.3vw,36px)}
- .hero .copy p{font-size:18px;margin:12px 0 20px;max-width:18em}
- .hero .hills{height:170px}
+ .hero .copy p{font-size:16.5px;margin:8px 0 14px;max-width:20em;position:relative;z-index:1}
+ .hero .hills{height:110px}
  .hero .btn{min-height:50px;padding:0 24px;font-size:17px;position:relative;z-index:1}
- .scene{width:72%;margin:-30px -6% 0 auto;display:block}
+ .scene{position:absolute;right:18px;bottom:28px;width:29%;max-width:112px;display:block}
  .quick{gap:10px;margin-top:-24px}.quick a{font-size:14.5px;padding:15px 4px;gap:8px}.quick i{width:50px;height:50px;font-size:22px}
  .head{margin-top:26px}.head h2{font-size:22px}
  .ins{grid-template-columns:1fr;gap:12px}.thumb{width:84px;height:78px}.thumb .art{height:68px;width:68px}
@@ -383,7 +385,7 @@ const screens = {
      <div class="find"><div class="box card">${ic('search')}<input type="search" id="q" value="${esc(filter.q)}" placeholder="Search for a product..." aria-label="Search for a product" autocomplete="off" enterkeyhint="search"></div>
      <select id="cat" aria-label="Category"><option value="">All categories</option>${uniq(DATA.map(d => d.family)).sort().map(f => `<option${f === filter.cat ? ' selected' : ''}>${esc(f)}</option>`).join('')}</select></div></div></section>
      <div class="wrap"><div class="bar"><span id="count" role="status"></span><label>Sort by:<select id="sort"><option value="low">Lowest price</option><option value="store"${filter.sort === 'store' ? ' selected' : ''}>Store name</option></select></label></div>
-     ${switcher()}<p class="muted" id="how" style="margin-bottom:14px">To compare several products together, tap “+ Basket” on each one.</p><div id="res"></div><a class="btn full stick" id="go" href="#basket" hidden></a>
+     <div class="card how" id="how"><b>Buying several products?</b> Add them to your basket to see each outlet’s total.${products().length > 12 ? ' Tap “+ Basket” next to each product.' : '<a class="btn full" href="#basket">Compare several products</a>'}</div><div id="res"></div>${switcher()}<a class="btn full stick" id="go" href="#basket" hidden></a>
      <a class="save" href="#basket">${ic('trend')}<div><b>Save more with LCPI!</b><span id="bk"></span></div><svg class="leaf" viewBox="0 0 60 50" aria-hidden="true"><path d="M30 50c0-14-2-20-8-26" stroke="#3f8b22" stroke-width="3" fill="none"/><path d="M28 32C10 34 2 24 2 10c16 0 26 8 26 22z" fill="#6dbf2e"/><path d="M30 38c-2-22 10-34 28-36 0 22-10 34-28 36z" fill="#4a9a26"/></svg></a></div>`;
   },
 
