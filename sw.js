@@ -1,4 +1,4 @@
-const CACHE = 'lcpi-web-4bb003d37d', APP = './';
+const CACHE = 'lcpi-web-7d16870ebf', APP = './';
 self.addEventListener('install', ev => ev.waitUntil(
   caches.open(CACHE).then(c => c.addAll([APP, 'manifest.json', 'icon-192.png', 'icon-512.png'])).then(() => self.skipWaiting())));
 self.addEventListener('activate', ev => ev.waitUntil(
